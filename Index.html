@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regálanos una experiencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/*
+VOICE: tierno y elegante, como la invitación: marfil, verde salvia, mucho aire.
+IDEA: una lista de deseos ilustrada, como tarjetas de un álbum de boda.
+PICTURE: cada experiencia con su propia ilustración de línea en un círculo salvia.
+COLOUR and TYPE: marfil #FBF8F2, salvia #5E6B4E; Pinyon Script para los nombres, Cormorant para títulos, Montserrat para datos.
+LAYOUT: encabezado centrado, filtros, grilla de tarjetas, barra fija con el carrito y un panel para dedicatoria y pago.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF8F2,#1F241B);--card:light-dark(#FFFFFF,#283022);--ink:light-dark(#4A5A3C,#E9ECE3);
+--sage:light-dark(#5E6B4E,#B9C6A6);--tint:light-dark(#E9ECE3,#34402C);--line:light-dark(#D5DBCB,#45523A);--on:light-dark(#FFFFFF,#1F241B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Cormorant Garamond',Georgia,serif;overflow-x:clip;padding-bottom:110px}
+button,input,textarea{font:inherit;color:inherit}
+.sans{font-family:'Montserrat',Arial,sans-serif}
+header{text-align:center;padding:56px 20px 28px;max-width:760px;margin:0 auto}
+.orn{color:var(--sage)}
+.couple{font-family:'Pinyon Script',cursive;font-size:clamp(44px,9vw,68px);line-height:1.1;margin:14px 0 4px;color:var(--sage);font-weight:400}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:6px 0 16px;font-weight:700;color:var(--sage);text-wrap:balance}
+.lead{font-size:21px;font-style:italic;margin:0 auto;max-width:620px}
+.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:500}
+.steps b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sage);color:var(--on);margin-right:6px;font-size:13px}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 16px 26px}
+.chip{border:1.5px solid var(--sage);background:transparent;color:var(--sage);border-radius:999px;padding:10px 20px;min-height:44px;font:600 15px 'Montserrat',sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sage);color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px;max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;transition:transform .25s}
+.card.on{border-color:var(--sage);box-shadow:0 0 0 2px var(--sage) inset}
+.card svg.art{width:132px;height:132px;margin-bottom:6px}
+.card h2{font-size:26px;line-height:1.15;margin:4px 0 0;font-weight:700;color:var(--sage)}
+.card p{margin:0;font-size:18px;flex:1}
+.price{font:700 20px 'Montserrat',sans-serif;color:var(--sage);margin:8px 0 10px;white-space:nowrap}
+.add{background:var(--sage);color:var(--on);border:0;border-radius:999px;min-height:46px;padding:0 26px;font:700 15px 'Montserrat',sans-serif;letter-spacing:1px;cursor:pointer}
+.stepper{display:flex;align-items:center;gap:6px;font:700 18px 'Montserrat',sans-serif}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--sage);background:transparent;color:var(--sage);font-size:22px;line-height:1;cursor:pointer}
+.stepper span{min-width:34px}
+.free{display:flex;gap:8px;align-items:center;width:100%;justify-content:center}
+.free input{width:150px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:600 16px 'Montserrat',sans-serif;background:var(--bg);text-align:right}
+.sec{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--sage);grid-column:1/-1;margin:18px 0 -4px;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:var(--sage);color:var(--on);display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .3s;z-index:5}
+.bar.show{transform:none}
+.bar .sum{font:600 15px 'Montserrat',sans-serif}.bar .sum strong{font-size:19px;display:block}
+.bar button{background:var(--on);color:var(--sage);border:0;border-radius:999px;min-height:48px;padding:0 24px;font:700 15px 'Montserrat',sans-serif;cursor:pointer;white-space:nowrap}
+.veil{position:fixed;inset:0;background:rgba(20,26,16,.55);display:none;z-index:9;align-items:flex-end;justify-content:center}
+.veil.open{display:flex}
+.panel{background:var(--bg);width:min(620px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:26px max(5vw,20px) 30px}
+@media(min-width:700px){.veil{align-items:center}.panel{border-radius:22px}}
+.panel h3{font-size:32px;margin:0 0 12px;color:var(--sage);line-height:1.1}
+.close{float:right;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;font-size:22px;cursor:pointer;color:var(--sage)}
+.items{list-style:none;margin:0 0 10px;padding:0}
+.items li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:19px}
+.items li .n{flex:1}.items li .a{font:600 15px 'Montserrat',sans-serif;white-space:nowrap}
+.items .stepper button{width:36px;height:36px;font-size:18px}.items .stepper{font-size:15px}
+.total{display:flex;justify-content:space-between;font:700 20px 'Montserrat',sans-serif;color:var(--sage);margin:14px 0 18px}
+label{display:block;font:600 14px 'Montserrat',sans-serif;margin:14px 0 6px;color:var(--sage)}
+.panel input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;background:var(--card)}
+textarea{min-height:120px;resize:vertical;font-family:'Cormorant Garamond',serif;font-size:19px}
+.go{width:100%;margin-top:18px;background:var(--sage);color:var(--on);border:0;border-radius:999px;min-height:54px;font:700 16px 'Montserrat',sans-serif;letter-spacing:1px;cursor:pointer}
+.go:disabled{opacity:.6}
+.bank{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin:14px 0}
+.bank div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font:500 15px 'Montserrat',sans-serif}
+.bank div:last-child{border:0}.bank span{color:var(--sage);font-size:13px}.bank b{overflow-wrap:anywhere;text-align:right}
+.copy{border:1.5px solid var(--sage);background:transparent;color:var(--sage);border-radius:999px;min-height:40px;padding:0 14px;font:600 13px 'Montserrat',sans-serif;cursor:pointer;white-space:nowrap}
+.note{font-size:15px;font-family:'Montserrat',sans-serif;margin:8px 0 0;opacity:.85}
+.thanks{text-align:center;font-family:'Pinyon Script',cursive;font-size:44px;color:var(--sage);margin:10px 0 0}
+footer{text-align:center;padding:40px 20px 10px;font-style:italic;font-size:19px}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<svg class="orn" width="140" height="40" viewBox="0 0 120 36" fill="none" aria-hidden="true"><path d="M4 18 H46M74 18 H116" stroke="currentColor"/><path d="M60 6 C66 12 66 24 60 30 C54 24 54 12 60 6 Z" stroke="currentColor" stroke-width="1.2"/><path d="M50 18 C54 14 57 14 60 18 C63 14 66 14 70 18" stroke="currentColor"/></svg>
+<p class="couple">Amanda &amp; Sebastián</p>
+<h1>Regálanos una experiencia</h1>
+<p class="lead">Tu presencia es nuestro mejor regalo. Si además quieres hacernos un obsequio, elige una o varias experiencias para vivir juntos en esta nueva etapa.</p>
+<ol class="steps"><li><b>1</b>Elige experiencias</li><li><b>2</b>Escribe tu dedicatoria</li><li><b>3</b>Transfiere el total</li></ol>
+</header>
+
+<nav class="filters" aria-label="Filtrar experiencias">
+<button class="chip" data-f="all" aria-pressed="true">Todas</button>
+<button class="chip" data-f="aqui" aria-pressed="false">Momentos juntos</button>
+<button class="chip" data-f="europa" aria-pressed="false">Viajando por Europa</button>
+</nav>
+
+<main class="grid" id="grid"></main>
+
+<footer>Con cariño, Amanda &amp; Sebastián · 28 de diciembre de 2026</footer>
+
+<div class="bar" id="bar" role="region" aria-label="Tu regalo">
+<div class="sum"><span id="barCount">0 experiencias</span><strong id="barTotal">$0</strong></div>
+<button id="openCart">Ver mi regalo</button>
+</div>
+
+<div class="veil" id="veil">
+<section class="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+<button class="close" id="closeCart" aria-label="Cerrar">×</button>
+<div id="step1">
+<h3 id="pTitle">Tu regalo</h3>
+<ul class="items" id="items"></ul>
+<div class="total"><span>Total</span><span id="total">$0</span></div>
+<form id="form">
+<label for="nombre">Tu nombre (o el de tu familia)</label>
+<input type="text" id="nombre" required maxlength="120" autocomplete="name" placeholder="Ej: Familia González Pérez">
+<label for="dedicatoria">Tu dedicatoria para los novios</label>
+<textarea id="dedicatoria" maxlength="1500" placeholder="Escribe aquí tus buenos deseos…"></textarea>
+<button class="go" type="submit" id="goPay">Continuar al pago</button>
+</form>
+</div>
+<div id="step2" hidden>
+<h3>¡Gracias por tu regalo!</h3>
+<p style="margin:0;font-size:19px">Para completarlo, transfiere <strong id="payTotal" class="sans"></strong> a esta cuenta:</p>
+<div class="bank" id="bank"></div>
+<button class="go" type="button" id="copyAll">Copiar todos los datos</button>
+<p class="note" id="saveNote"></p>
+<p class="thanks">¡Gracias!</p>
+</div>
+</section>
+</div>
+
+<script>
+{
+// 1) Pega aquí la URL de tu Apps Script (ver LEEME.md). Si queda vacía, la dedicatoria no se guarda.
+const SCRIPT_URL = '';
+
+const BANK = [
+  ['Nombre','Sebastián Ignacio Castro'],
+  ['RUT','18.525.151-9'],
+  ['Banco','Banco Bci'],
+  ['Tipo de cuenta','Cuenta corriente'],
+  ['N° de cuenta','63382865'],
+  ['Correo','stncastro@gmail.com']
+];
+
+const A = {
+abrazo:`<circle cx="48" cy="46" r="11"/><circle cx="72" cy="46" r="11"/><path d="M28 98 Q29 66 48 63 Q58 62 60 72 Q62 62 72 63 Q91 66 92 98"/><path d="M38 80 Q60 94 82 72M82 80 Q60 94 38 72"/><path class="s" d="M60 30 C51 23 52 14 57 14 C59 14 60 16 60 17 C60 16 61 14 63 14 C68 14 69 23 60 30Z"/>`,
+cafe:`<path class="c" d="M20 60 H48 V76 Q48 88 34 88 Q20 88 20 76Z"/><path d="M48 65 Q57 65 57 72 Q57 79 48 79"/><path class="c" d="M62 60 H90 V76 Q90 88 76 88 Q62 88 62 76Z"/><path d="M90 65 Q99 65 99 72 Q99 79 90 79M14 94 H54M58 94 H100M30 52 Q26 46 30 40 Q34 34 30 28M40 52 Q36 46 40 40M72 52 Q68 46 72 40 Q76 34 72 28M82 52 Q78 46 82 40"/>`,
+desayuno:`<circle cx="92" cy="30" r="8"/><path d="M92 14 V18M92 42 V46M76 30 H80M104 30 H108M81 19 L84 22M100 38 L103 41M100 22 L103 19"/><path class="c" d="M30 60 H50 V72 Q50 80 40 80 Q30 80 30 72Z"/><path d="M50 64 Q57 64 57 69 Q57 74 50 74"/><path class="c" d="M60 80 Q66 58 86 62 Q98 66 96 80 Q90 74 80 76 Q70 74 60 80Z"/><path d="M72 64 L76 77M84 63 L84 76M16 84 H104M22 84 L28 94 H92 L98 84"/>`,
+picnic:`<circle class="c" cx="32" cy="46" r="18"/><path d="M32 64 V92M10 92 H110"/><path class="c" d="M48 92 L64 74 H106 L94 92Z"/><path d="M58 85 H100M70 74 L60 92M84 74 L76 92M98 74 L90 92"/><path class="c" d="M70 60 H92 L89 74 H73Z"/><path d="M74 60 Q81 48 88 60"/>`,
+cine:`<path class="c" d="M38 54 L46 98 H74 L82 54Z"/><path d="M50 54 L54 98M60 54 V98M70 54 L66 98"/><circle class="b" cx="44" cy="50" r="7"/><circle class="b" cx="76" cy="50" r="7"/><circle class="b" cx="54" cy="43" r="8"/><circle class="b" cx="66" cy="43" r="8"/><circle class="b" cx="60" cy="34" r="7"/><path d="M92 26 L94 32 L100 34 L94 36 L92 42 L90 36 L84 34 L90 32Z" class="s"/>`,
+vino:`<path class="c" d="M30 98 V60 Q30 52 36 48 V24 H44 V48 Q50 52 50 60 V98Z"/><rect class="b" x="33" y="66" width="14" height="16"/><path d="M62 48 H82 Q82 68 72 70 V92M64 92 H80"/><path class="s" d="M63 56 H81 Q79 67 72 68 Q65 67 63 56Z"/><path d="M88 52 H106 Q106 70 97 72 V92M90 92 H104M84 40 L86 34M90 42 L94 36"/>`,
+tapas:`<ellipse class="c" cx="34" cy="70" rx="22" ry="8"/><circle class="b" cx="28" cy="64" r="5"/><circle class="b" cx="40" cy="64" r="5"/><path d="M28 59 V48M40 59 V46"/><ellipse class="c" cx="86" cy="70" rx="22" ry="8"/><path class="b" d="M74 66 Q86 54 98 66Z"/><path d="M86 60 V48"/><ellipse class="c" cx="60" cy="94" rx="24" ry="8"/><path d="M48 90 Q52 80 60 84 Q66 78 72 90"/>`,
+cena:`<rect class="c" x="18" y="54" width="12" height="40"/><path class="s" d="M24 50 Q18 42 24 32 Q30 42 24 50Z"/><ellipse class="c" cx="70" cy="84" rx="26" ry="10"/><ellipse cx="70" cy="84" rx="15" ry="5"/><path d="M40 64 V96M36 64 V74 Q40 78 44 74 V64M100 64 Q106 72 100 80 V96M10 98 H110"/><path class="s" d="M72 46 C66 41 67 35 70 35 C71 35 72 36 72 37 C72 36 73 35 74 35 C77 35 78 41 72 46Z"/>`,
+barco:`<circle cx="96" cy="28" r="8"/><path class="c" d="M28 76 H92 L82 88 H38Z"/><path d="M60 76 V24"/><path class="c" d="M62 28 L88 70 H62Z"/><path class="b" d="M58 36 L36 70 H58Z"/><path d="M12 98 Q22 92 32 98 T52 98 T72 98 T92 98 T112 98"/>`,
+gondola:`<path d="M8 52 Q28 30 48 52"/><path d="M8 52 V60M48 52 V60"/><path class="c" d="M14 76 Q22 90 58 90 Q92 90 106 68 L102 66 Q90 82 58 82 Q28 82 18 72Z"/><circle cx="78" cy="46" r="5"/><path d="M78 51 V74M72 58 H84M72 64 H84M66 30 L92 96"/><path d="M20 100 Q30 96 40 100 T60 100 T80 100"/>`,
+paris:`<path class="c" d="M56 28 H64 L72 62 H48Z"/><path d="M60 16 V28M48 62 L36 98M72 62 L84 98M44 62 H76M40 80 H80M46 98 Q60 80 74 98M52 40 H68"/><path d="M14 40 Q14 32 22 32 Q24 24 32 26 Q38 22 42 30 Q48 30 48 38Z" class="b"/><path d="M88 30 Q88 24 94 24 Q96 18 102 20 Q108 20 108 28Z" class="b"/>`,
+hotel:`<path d="M94 22 A10 10 0 1 0 104 34 A8 8 0 1 1 94 22Z" class="s"/><path d="M70 20 L71 23 L74 24 L71 25 L70 28 L69 25 L66 24 L69 23Z" class="s"/><path d="M18 48 V96M18 74 H102 V96M18 68 H102"/><rect class="c" x="24" y="56" width="24" height="12" rx="5"/><path class="c" d="M52 62 H96 Q102 62 102 68 H52Z"/>`,
+tren:`<path class="c" d="M6 86 L36 42 L54 66 L72 46 L114 86Z"/><path class="b" d="M30 51 L36 42 L42 51 L38 49 L34 52Z"/><path class="b" d="M66 54 L72 46 L78 54 L74 52 L70 55Z"/><rect class="b" x="26" y="70" width="64" height="18" rx="5"/><path d="M34 75 H44 V81 H34ZM50 75 H60 V81 H50ZM66 75 H76 V81 H66ZM90 74 H98 L100 88 H90"/><circle class="b" cx="38" cy="92" r="4"/><circle class="b" cx="78" cy="92" r="4"/><path d="M10 98 H110"/>`,
+avion:`<circle class="c" cx="56" cy="70" r="30"/><ellipse cx="56" cy="70" rx="13" ry="30"/><path d="M26 70 H86M30 56 H82M30 84 H82"/><path class="b" d="M74 20 L108 12 L94 44 L86 30Z"/><path d="M86 30 L108 12"/><path d="M14 46 Q30 14 70 24" stroke-dasharray="4 6"/>`,
+regalo:`<rect class="c" x="28" y="58" width="64" height="40"/><rect class="b" x="24" y="44" width="72" height="14"/><path d="M60 44 V98"/><path d="M60 44 Q44 26 38 38 Q42 46 60 44ZM60 44 Q76 26 82 38 Q78 46 60 44Z" class="b"/>`
+};
+
+const ITEMS = [
+['abrazo','Un abrazo','El regalo más sencillo y el que más vamos a atesorar.',10000,'aqui','abrazo'],
+['cafe','Un café para dos','Una pausa juntos, con calma, en algún rincón bonito.',15000,'aqui','cafe'],
+['desayuno','Un desayuno sorpresa','Para empezar un domingo cualquiera con cariño.',20000,'aqui','desayuno'],
+['picnic','Un picnic en el parque','Mantel, canasta y una tarde al sol.',25000,'aqui','picnic'],
+['cine','Una noche de cine','Entradas y cabritas para una cita de película.',30000,'aqui','cine'],
+['vino','Un vino para brindar','Una botella para celebrar este nuevo comienzo.',35000,'aqui','vino'],
+['cena','Una cena romántica','Velas, buena comida y conversación sin apuro.',60000,'aqui','cena'],
+['barco','Un paseo en barco','Navegar juntos con brisa de mar y buena vista.',80000,'aqui','barco'],
+['hotel','Una noche de hotel','Una escapada corta para descansar los dos.',120000,'aqui','hotel'],
+['tapas','Tapas en Madrid','Una ronda de tapas en un bar de barrio madrileño.',45000,'europa','tapas'],
+['gondola','Una góndola en Venecia','Recorrer los canales al atardecer.',90000,'europa','gondola'],
+['paris','Una cena en París','Una mesa con vista a la Torre Eiffel.',100000,'europa','paris'],
+['tren','Un tren por los Alpes','Montañas nevadas desde la ventana.',150000,'europa','tren'],
+['pasajes','Un aporte para los pasajes','Una ayuda para volar a conocer Europa.',200000,'europa','avion']
+];
+
+const clp = n => '$' + Math.round(n).toLocaleString('es-CL');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const art = k => `<svg class="art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--tint)"/><g fill="none" stroke="var(--sage)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${A[k]}</g></svg>`;
+
+let cart = {}; let free = 0; let filter = 'all';
+try { const s = JSON.parse(localStorage.getItem('regalo') || '{}'); cart = s.cart || {}; free = s.free || 0; } catch (e) {}
+const save = () => { try { localStorage.setItem('regalo', JSON.stringify({cart, free})); } catch (e) {} };
+
+const grid = document.getElementById('grid');
+function control(id) {
+  const q = cart[id] || 0;
+  return q ? `<div class="stepper"><button data-dec="${id}" aria-label="Quitar uno">−</button><span aria-live="polite">${q}</span><button data-inc="${id}" aria-label="Agregar otro">+</button></div>`
+           : `<button class="add" data-inc="${id}">Agregar</button>`;
+}
+function card(it) {
+  const [id, name, desc, price, , k] = it;
+  return `<article class="card${cart[id] ? ' on' : ''}" id="c-${id}">${art(k)}<h2>${name}</h2><p>${desc}</p><div class="price">${clp(price)}</div>${control(id)}</article>`;
+}
+function render() {
+  const sec = (t, list) => list.length ? `<h2 class="sec">${t}</h2>` + list.map(card).join('') : '';
+  const aqui = ITEMS.filter(i => i[4] === 'aqui'), eu = ITEMS.filter(i => i[4] === 'europa');
+  let html = '';
+  if (filter !== 'europa') html += sec('Momentos juntos', aqui);
+  if (filter !== 'aqui') html += sec('Viajando por Europa', eu);
+  html += `<article class="card${free ? ' on' : ''}">${art('regalo')}<h2>Tú eliges el monto</h2><p>Si prefieres, escribe el monto que quieras regalar.</p><div class="free" style="margin-top:12px"><label for="freeIn" class="sans" style="margin:0;font-size:15px">$</label><input id="freeIn" inputmode="numeric" placeholder="0" value="${free ? free.toLocaleString('es-CL') : ''}"></div></article>`;
+  grid.innerHTML = html;
+  bar();
+}
+const lines = () => {
+  const l = ITEMS.filter(i => cart[i[0]]).map(i => ({id: i[0], name: i[1], q: cart[i[0]], sub: i[3] * cart[i[0]]}));
+  if (free) l.push({id: 'free', name: 'Monto libre', q: 1, sub: free});
+  return l;
+};
+const totalOf = () => lines().reduce((a, b) => a + b.sub, 0);
+function bar() {
+  const l = lines(), n = l.reduce((a, b) => a + (b.id === 'free' ? 1 : b.q), 0);
+  document.getElementById('bar').classList.toggle('show', n > 0);
+  document.getElementById('barCount').textContent = n + (n === 1 ? ' experiencia' : ' experiencias');
+  document.getElementById('barTotal').textContent = clp(totalOf());
+}
+function change(id, d) {
+  if (id === 'free') { free = 0; } else { cart[id] = Math.max(0, (cart[id] || 0) + d); if (!cart[id]) delete cart[id]; }
+  save();
+  const it = ITEMS.find(i => i[0] === id);
+  const el = document.getElementById('c-' + id);
+  if (it && el) el.outerHTML = card(it);
+  bar(); if (veil.classList.contains('open')) drawItems();
+}
+grid.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.inc) change(b.dataset.inc, 1);
+  if (b.dataset.dec) change(b.dataset.dec, -1);
+});
+grid.addEventListener('input', e => {
+  if (e.target.id !== 'freeIn') return;
+  const v = parseInt(e.target.value.replace(/\D/g, ''), 10) || 0;
+  free = Math.min(v, 99999999); e.target.value = free ? free.toLocaleString('es-CL') : '';
+  e.target.closest('.card').classList.toggle('on', free > 0); save(); bar();
+});
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  filter = c.dataset.f; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c)); render();
+}));
+
+const veil = document.getElementById('veil');
+function drawItems() {
+  const l = lines();
+  document.getElementById('items').innerHTML = l.map(x => `<li><span class="n">${esc(x.name)}</span>${x.id === 'free' ? `<button class="copy" data-rm="free">Quitar</button>` : `<div class="stepper"><button data-dec="${x.id}" aria-label="Quitar uno">−</button><span>${x.q}</span><button data-inc="${x.id}" aria-label="Agregar otro">+</button></div>`}<span class="a">${clp(x.sub)}</span></li>`).join('') || '<li>Aún no eliges experiencias.</li>';
+  document.getElementById('total').textContent = clp(totalOf());
+  document.getElementById('goPay').disabled = !l.length;
+}
+document.getElementById('items').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.inc) change(b.dataset.inc, 1);
+  if (b.dataset.dec) change(b.dataset.dec, -1);
+  if (b.dataset.rm) { change('free'); render(); }
+});
+const open = () => { drawItems(); document.getElementById('step1').hidden = false; document.getElementById('step2').hidden = true; veil.classList.add('open'); document.getElementById('closeCart').focus(); };
+const close = () => veil.classList.remove('open');
+document.getElementById('openCart').addEventListener('click', open);
+document.getElementById('closeCart').addEventListener('click', close);
+veil.addEventListener('click', e => { if (e.target === veil) close(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && veil.classList.contains('open')) close(); });
+
+document.getElementById('bank').innerHTML = BANK.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b><button class="copy" data-copy="${esc(v)}">Copiar</button></div>`).join('');
+async function copy(text, btn) {
+  try { await navigator.clipboard.writeText(text); const t = btn.textContent; btn.textContent = '¡Copiado!'; setTimeout(() => btn.textContent = t, 1600); }
+  catch (e) { btn.textContent = 'Copia a mano'; }
+}
+document.getElementById('bank').addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy, b); });
+document.getElementById('copyAll').addEventListener('click', e => copy(BANK.map(([k, v]) => k + ': ' + v).join('\n') + '\nMonto: ' + clp(totalOf()), e.currentTarget));
+
+document.getElementById('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('goPay'), note = document.getElementById('saveNote');
+  const data = {
+    nombre: document.getElementById('nombre').value.trim(),
+    dedicatoria: document.getElementById('dedicatoria').value.trim(),
+    experiencias: lines().map(x => (x.id === 'free' ? '' : x.q + '× ') + x.name + ' (' + clp(x.sub) + ')').join('; '),
+    total: totalOf()
+  };
+  if (!data.nombre || !data.total) return;
+  btn.disabled = true; btn.textContent = 'Guardando tu dedicatoria…';
+  note.textContent = '';
+  if (SCRIPT_URL) {
+    try {
+      await fetch(SCRIPT_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)});
+      note.textContent = 'Tu dedicatoria quedó guardada para los novios.';
+    } catch (err) {
+      note.textContent = 'No pudimos guardar tu dedicatoria. Puedes enviársela a los novios por WhatsApp o correo.';
+    }
+  }
+  btn.disabled = false; btn.textContent = 'Continuar al pago';
+  document.getElementById('payTotal').textContent = clp(data.total);
+  document.getElementById('step1').hidden = true; document.getElementById('step2').hidden = false;
+  cart = {}; free = 0; save(); render();
+});
+
+render();
+}
+</script>
+</body>
+</html>
